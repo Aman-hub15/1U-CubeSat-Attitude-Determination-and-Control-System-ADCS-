@@ -1,0 +1,114 @@
+{
+  "mission": {
+    "name": "1U CubeSat demonstration mission",
+    "epoch_utc": "2028-03-21T00:00:00",
+    "analysis_days": 7,
+    "time_step_s": 10
+  },
+
+  "orbit": {
+    "altitude_km": 420.0,
+    "eccentricity": 0.0,
+    "inclination_deg": 51.63,
+    "raan_deg": 0.0,
+    "arg_perigee_deg": 0.0,
+    "true_anomaly_deg": 0.0
+  },
+
+  "spacecraft": {
+    "mass_kg": 1.33,
+    "drag_area_m2": 0.01,
+    "drag_coefficient": 2.2
+  },
+
+  "lifetime": {
+    "reentry_altitude_km": 120.0,
+    "density_scale_cases": {"low solar activity (x0.5)": 0.5, "mean (x1)": 1.0, "high solar activity (x3)": 3.0},
+    "limit_years": 25.0
+  },
+
+  "ground_station": {
+    "name": "IIT Indore (approx.)",
+    "latitude_deg": 22.52,
+    "longitude_deg": 75.92,
+    "altitude_m": 550.0,
+    "min_elevation_deg": 10.0
+  },
+
+  "power": {
+    "attitude": "nadir",
+    "cell_area_per_face_m2": {"+X": 0.006036, "-X": 0.006036, "+Y": 0.006036, "-Y": 0.006036, "-Z": 0.006036},
+    "cell_efficiency": 0.28,
+    "packing_factor": 1.0,
+    "degradation": 0.05,
+    "mppt_efficiency": 0.90,
+    "loads": [
+      {"name": "On-board computer", "power_w": 0.40, "duty_cycle": 1.0},
+      {"name": "EPS quiescent", "power_w": 0.15, "duty_cycle": 1.0},
+      {"name": "ADCS (magnetorquers + IMU, nominal)", "power_w": 0.30, "duty_cycle": 1.0},
+      {"name": "Radio receiver", "power_w": 0.25, "duty_cycle": 1.0},
+      {"name": "Payload", "power_w": 0.50, "duty_cycle": 0.30}
+    ],
+    "transmitter_power_w": 3.0,
+    "battery_capacity_wh": 10.0,
+    "battery_initial_soc": 1.0,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "max_depth_of_discharge": 0.30
+  },
+
+  "links": {
+    "downlink_uhf": {
+      "frequency_hz": 437.0e6,
+      "tx_power_w": 1.0,
+      "tx_antenna_gain_dbi": 0.0,
+      "tx_line_loss_db": 1.0,
+      "atmospheric_loss_db": 0.5,
+      "polarization_loss_db": 3.0,
+      "pointing_loss_db": 1.0,
+      "rx_antenna_gain_dbi": 14.0,
+      "rx_line_loss_db": 1.5,
+      "system_noise_temp_k": 600.0,
+      "data_rate_bps": 9600,
+      "required_ebn0_db": 9.6,
+      "implementation_loss_db": 2.0
+    },
+    "uplink_vhf": {
+      "frequency_hz": 145.9e6,
+      "tx_power_w": 50.0,
+      "tx_antenna_gain_dbi": 12.0,
+      "tx_line_loss_db": 1.5,
+      "atmospheric_loss_db": 0.5,
+      "polarization_loss_db": 3.0,
+      "pointing_loss_db": 1.0,
+      "rx_antenna_gain_dbi": 0.0,
+      "rx_line_loss_db": 1.0,
+      "system_noise_temp_k": 1500.0,
+      "data_rate_bps": 1200,
+      "required_ebn0_db": 9.6,
+      "implementation_loss_db": 2.0
+    }
+  },
+
+  "data": {
+    "payload_data_mb_per_day": 0.4,
+    "housekeeping_mb_per_day": 0.1,
+    "downlink_protocol_efficiency": 0.7
+  },
+
+  "mass_budget": {
+    "limit_kg": 2.0,
+    "system_margin_target": 0.20,
+    "items": [
+      {"name": "Structure (1U frame)", "mass_kg": 0.150, "maturity_margin": 0.05},
+      {"name": "Solar panels (5 faces)", "mass_kg": 0.150, "maturity_margin": 0.05},
+      {"name": "EPS board + battery", "mass_kg": 0.200, "maturity_margin": 0.05},
+      {"name": "On-board computer", "mass_kg": 0.070, "maturity_margin": 0.05},
+      {"name": "UHF/VHF transceiver", "mass_kg": 0.090, "maturity_margin": 0.05},
+      {"name": "Antenna deployer", "mass_kg": 0.060, "maturity_margin": 0.10},
+      {"name": "ADCS: 3 PCB magnetorquers, drivers, IMU", "mass_kg": 0.120, "maturity_margin": 0.20},
+      {"name": "Payload", "mass_kg": 0.150, "maturity_margin": 0.20},
+      {"name": "Harness and fasteners", "mass_kg": 0.040, "maturity_margin": 0.20}
+    ]
+  }
+}
