@@ -139,23 +139,7 @@ The total is compared with the deployer limit. The default is 2.00 kg for a 1U, 
 
 ---
 
-## 4. Default results (`config.json` as supplied)
 
-| Topic | Result |
-|---|---|
-| Period, RAAN drift | 92.97 min, −4.95 °/day |
-| Drag decay at 420 km | about 200 m/day |
-| Passes over Indore (≥10°) | ~2.9 per day, mean 5.4 min, ~15.5 min contact per day |
-| Downlink capacity (UHF 9600 bit/s) | ~0.78 MB/day against 0.5 MB/day generated |
-| Eclipse | 0 – 38.8 % of the orbit over the year (longest 36 min) |
-| Power (nadir, 5 faces × 2 cells) | 1.42 – 2.52 W orbit average against a 1.28 W load; battery DoD ~11 % |
-| Lifetime from 420 km | ~0.25 – 1.5 years depending on solar activity (≪ 25-year guideline) |
-| Link margins at 10° elevation | downlink ~7.7 dB, uplink ~37 dB |
-| Mass | 1.13 kg with maturity margins → 43 % system margin to 2.0 kg |
-
-**Placeholder inputs:** the loads, cell layout, radio parameters and component masses are typical 1U values. Replace them with your real components; the analysis updates automatically.
-
----
 
 ## 5. Configuration reference (`config.json`)
 
@@ -171,35 +155,5 @@ The total is compared with the deployer limit. The default is 2.00 kg for a 1U, 
 | `data` | data generated per day, protocol efficiency |
 | `mass_budget` | items with maturity margins, limit, system margin target |
 
----
+-
 
-## 6. Trade studies to try (and what to look for)
-
-1. **Ground station latitude:** move it to a high-latitude station, such as Svalbard (78°N). It never sees a 51.6° orbit at 10° elevation, so this shows why station choice depends on inclination.
-2. **Attitude:** switch `power.attitude` to `tumbling`, as during detumbling. Generation drops; check whether the load can still be supported before the ADCS has stabilised the spacecraft.
-3. **Data rate:** raise the UHF rate to 19200 bit/s, or add an S-band link (e.g. 2.4 GHz, 1 Mbit/s, 2 W, patch antenna, 3 m dish). Watch the margin fall as the data volume rises.
-4. **Altitude:** compare 400 km and 550 km. Higher orbits give more contact time and longer life, but approach the 25-year limit.
-5. **Battery size:** at what capacity does the depth of discharge exceed 30 % at β = 0?
-
----
-
-## 7. Troubleshooting
-
-| Symptom | Cause / fix |
-|---|---|
-| `ModuleNotFoundError: mission` | run from the project folder (`cd CubeSatMissionAnalysis`) |
-| No passes found | check station latitude/longitude signs (east and north positive) and the minimum elevation |
-| Power budget negative | check `cell_area_per_face_m2` (m², not cm²) and the face names (`+X … -Z`) |
-| Link margin oddly high or low | check units: frequency in Hz, power in W, rate in bit/s |
-| Slow run | raise `time_step_s` (20–30 s is still accurate for passes) or shorten `analysis_days` |
-
----
-
-## 8. CV line
-
-*Built a Python mission-analysis tool for a 1U CubeSat (420 km, 51.6°):*
-- *J2 + drag orbit propagation and lifetime;*
-- *ground-station pass prediction and data budget;*
-- *beta-angle and eclipse analysis over a year;*
-- *power, UHF/VHF link and mass budgets;*
-- *verified against 10 analytic test cases.*
